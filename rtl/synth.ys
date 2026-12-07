@@ -1,0 +1,6 @@
+# Generic gate-level synthesis of the qubit-drive controller (Yosys).
+read_verilog bin2therm.v dac_frontend.v pulse_sequencer.v qctrl_top.v
+synth -top qctrl_top -flatten
+abc -g AND,NAND,OR,NOR,XOR,XNOR,MUX
+opt_clean
+tee -o sim/synth_stat.txt stat
